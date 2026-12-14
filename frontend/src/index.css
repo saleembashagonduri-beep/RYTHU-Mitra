@@ -4098,3 +4098,15 @@ footer small {
   font-weight: 700;
   color: var(--text);
 }
+
+.scan-actions .btn {
+  min-height: 46px;
+  height: auto;
+  padding: 10px 14px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.language {
+  line-height: 36px;
+}
