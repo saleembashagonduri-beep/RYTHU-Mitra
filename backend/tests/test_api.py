@@ -246,3 +246,16 @@ def test_extended_endpoints_and_persistence(client: TestClient):
     assert new_c.status_code == 201
     cid = new_c.json()["item"]["id"]
     assert client.patch(f"/api/v1/admin/content/{cid}", json={"status": "Published"}).status_code == 200
+
+
+def test_supabase_postgres_url_normalization():
+    from database import normalize_database_url
+
+    assert (
+        normalize_database_url("postgres://user:pass@host:5432/postgres")
+        == "postgresql+psycopg://user:pass@host:5432/postgres"
+    )
+    assert (
+        normalize_database_url("postgresql://user:pass@host:5432/postgres?sslmode=require")
+        == "postgresql+psycopg://user:pass@host:5432/postgres?sslmode=require"
+    )
