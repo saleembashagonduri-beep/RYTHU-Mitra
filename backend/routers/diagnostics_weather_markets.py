@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import uuid
 from typing import Optional
 
@@ -14,7 +15,7 @@ from schemas import PriceAlertCreate, SoilSampleCreate
 
 router = APIRouter(prefix="/api/v1", tags=["diagnostics-weather-markets"])
 
-UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR = Path("/tmp/uploads") if os.getenv("VERCEL") else (BASE_DIR / "uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
