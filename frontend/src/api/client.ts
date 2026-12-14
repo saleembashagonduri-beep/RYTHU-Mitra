@@ -1,4 +1,5 @@
 export const TOKEN_KEY = 'rythu_mitra_token'
+export const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || ''
 
 export function getAuthToken(): string | null {
   try {
@@ -27,7 +28,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json')
   }
 
-  const res = await fetch(path, { ...options, headers })
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`
+  const res = await fetch(url, { ...options, headers })
   if (!res.ok) {
     let msg = `Request failed (${res.status})`
     try {
