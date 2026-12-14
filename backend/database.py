@@ -7,7 +7,8 @@ from sqlalchemy.orm import declarative_base
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-DEFAULT_DB_PATH = BASE_DIR / "rythu_mitra.db"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+DEFAULT_DB_PATH = Path("/tmp/rythu_mitra.db") if IS_VERCEL else (BASE_DIR / "rythu_mitra.db")
 
 
 def normalize_database_url(raw_url: str) -> str:
